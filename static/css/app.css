@@ -1,0 +1,867 @@
+/* FactCheck360 App UI (scoped) */
+:root {
+  --bg: #0b0c10;
+  --elev: #111218;
+  --text: #e6e6e6;
+  --muted: #a3a3a3;
+  --brand: #4f8cff;
+  --brand-600: #3e73d6;
+  --accent: #22c55e;
+  --danger: #ef4444;
+  --border: #23242c;
+  --ring: #4f8cff33;
+  --gradient-start: #4f8cff;
+  --gradient-end: #22c55e;
+}
+
+/* Force dark background globally */
+html, body { 
+  background: var(--bg) !important; 
+  color: var(--text);
+  min-height: 100vh;
+}
+#fc-app { color: var(--text); }
+#fc-app a { color: #9ec1ff; }
+#fc-app a:hover { color: #c0d6ff; }
+
+/* Skip link */
+#fc-app .skip-link { 
+  position: absolute; 
+  left: -9999px; 
+  top: auto; 
+  width: 1px; 
+  height: 1px; 
+  overflow: hidden; 
+}
+#fc-app .skip-link:focus { 
+  position: fixed; 
+  left: 1rem; 
+  top: 1rem; 
+  background: var(--brand); 
+  color: #fff; 
+  padding: 0.5rem 0.75rem; 
+  border-radius: 8px; 
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2); 
+  z-index: 9999;
+}
+
+/* Layout containers */
+#fc-app .fc-container { 
+  width: min(1200px, 92vw); 
+  margin: 0 auto; 
+  padding: 0 1rem;
+}
+
+/* Enhanced Preloader */
+#fc-app .preloader { 
+  position: fixed; 
+  inset: 0; 
+  display: grid; 
+  place-items: center; 
+  background: rgba(11, 12, 16, 0.95); 
+  backdrop-filter: blur(8px); 
+  z-index: 1050; 
+  transition: opacity 400ms ease, visibility 400ms ease; 
+}
+#fc-app .preloader.hidden { 
+  opacity: 0; 
+  visibility: hidden; 
+}
+#fc-app .preloader-content {
+  text-align: center;
+}
+#fc-app .spinner { 
+  width: 56px; 
+  height: 56px; 
+  border: 4px solid rgba(79, 140, 255, 0.2); 
+  border-top-color: var(--brand); 
+  border-radius: 50%; 
+  animation: fc-spin 1s linear infinite; 
+  margin: 0 auto 1rem;
+}
+#fc-app .preloader-text {
+  color: var(--muted);
+  font-size: 0.9rem;
+  margin-top: 1rem;
+}
+@keyframes fc-spin { 
+  to { transform: rotate(360deg); } 
+}
+
+/* Enhanced Header */
+#fc-app .site-header { 
+  position: sticky; 
+  top: 0; 
+  background: rgba(11, 12, 16, 0.95); 
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border); 
+  z-index: 100;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+#fc-app .header-inner { 
+  display: flex; 
+  align-items: center; 
+  justify-content: space-between; 
+  padding: 1rem 0; 
+}
+#fc-app .brand { 
+  display: inline-flex; 
+  align-items: center; 
+  gap: 0.75rem; 
+  text-decoration: none; 
+  color: var(--text); 
+  font-weight: 700; 
+  font-size: 1.25rem;
+  transition: transform 0.2s ease;
+}
+#fc-app .brand:hover {
+  transform: scale(1.05);
+}
+#fc-app .brand-mark { 
+  display: inline-grid; 
+  place-items: center; 
+  width: 36px; 
+  height: 36px; 
+  background: linear-gradient(135deg, var(--brand), var(--accent)); 
+  color: white; 
+  border-radius: 8px; 
+  font-weight: 900;
+  font-size: 1.2rem;
+}
+#fc-app .brand-text {
+  background: linear-gradient(135deg, var(--brand), var(--accent));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+#fc-app .site-nav ul { 
+  display: flex; 
+  align-items: center; 
+  gap: 0.25rem; 
+  list-style: none; 
+  margin: 0; 
+  padding: 0; 
+}
+#fc-app .site-nav a { 
+  text-decoration: none; 
+  color: var(--text); 
+  padding: 0.5rem 0.75rem; 
+  border-radius: 8px; 
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+#fc-app .site-nav a[aria-current="page"], 
+#fc-app .site-nav a:hover { 
+  background: var(--elev); 
+  box-shadow: 0 0 0 2px var(--ring); 
+  color: var(--brand);
+}
+#fc-app .nav-toggle { 
+  display: none; 
+  background: transparent; 
+  border: 0; 
+  width: 44px; 
+  height: 44px; 
+  border-radius: 8px; 
+  cursor: pointer;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+}
+#fc-app .nav-toggle .bar { 
+  display: block; 
+  width: 24px; 
+  height: 3px; 
+  background: var(--text); 
+  margin: 0 auto; 
+  border-radius: 2px; 
+  transition: all 0.3s ease;
+}
+#fc-app .nav-toggle:hover .bar {
+  background: var(--brand);
+}
+@media (max-width: 800px) {
+  #fc-app .nav-toggle { display: flex; }
+  #fc-app .site-nav ul { 
+    position: absolute; 
+    right: 1rem; 
+    top: calc(100% + 0.5rem); 
+    background: var(--elev); 
+    border: 1px solid var(--border); 
+    border-radius: 12px; 
+    padding: 0.5rem; 
+    display: none; 
+    flex-direction: column; 
+    min-width: 200px; 
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    z-index: 1000;
+  }
+  #fc-app .site-nav.open ul { display: flex; }
+}
+
+/* Main Content */
+#fc-app .site-main { 
+  padding: 2rem 0 4rem; 
+  background: linear-gradient(180deg, rgba(79,140,255,0.05), transparent 40%); 
+  min-height: calc(100vh - 200px);
+}
+#fc-app .page-section {
+  padding: 2rem 0;
+}
+
+/* Hero Section */
+#fc-app .hero {
+  padding: 3rem 0;
+  text-align: center;
+}
+#fc-app .hero-content {
+  margin-bottom: 3rem;
+}
+#fc-app .hero-title {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 800;
+  margin-bottom: 1rem;
+  line-height: 1.2;
+}
+#fc-app .gradient-text {
+  background: linear-gradient(135deg, var(--brand), var(--accent));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+#fc-app .hero-subtitle {
+  font-size: 1.2rem;
+  margin-bottom: 2rem;
+}
+#fc-app .hero-actions { 
+  display: flex; 
+  gap: 1rem; 
+  flex-wrap: wrap; 
+  justify-content: center;
+}
+#fc-app .btn-ghost { 
+  display: inline-flex; 
+  align-items: center; 
+  gap: 0.5rem; 
+  text-decoration: none; 
+  background: transparent; 
+  color: var(--text); 
+  padding: 0.75rem 1.5rem; 
+  border-radius: 10px; 
+  border: 1px solid var(--border); 
+  transition: all 0.3s ease;
+  font-weight: 500;
+}
+#fc-app .btn-primary { 
+  background: linear-gradient(135deg, var(--brand), var(--brand-600)); 
+  color: #fff; 
+  border: none;
+}
+#fc-app .btn-primary:hover { 
+  background: linear-gradient(135deg, var(--brand-600), var(--brand)); 
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(79, 140, 255, 0.4);
+}
+#fc-app .btn-ghost:hover {
+  background: var(--elev);
+  border-color: var(--brand);
+  transform: translateY(-2px);
+}
+
+/* Feature Cards */
+#fc-app .hero-features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.5rem;
+  margin-top: 3rem;
+}
+#fc-app .feature-card {
+  background: var(--elev);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 2rem;
+  text-align: center;
+  transition: all 0.3s ease;
+}
+#fc-app .feature-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(79, 140, 255, 0.2);
+  border-color: var(--brand);
+}
+#fc-app .feature-card i {
+  font-size: 2.5rem;
+  color: var(--brand);
+  margin-bottom: 1rem;
+}
+#fc-app .feature-card h3 {
+  font-size: 1.2rem;
+  margin-bottom: 0.5rem;
+}
+#fc-app .feature-card p {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+/* Section Headers */
+#fc-app .section-header h2 {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+#fc-app .page-header h1 {
+  font-size: 2.5rem;
+  font-weight: 800;
+  margin-bottom: 0.5rem;
+}
+
+/* Verification Section */
+#fc-app .verification-section {
+  margin-top: 3rem;
+}
+#fc-app .verification-card {
+  background: var(--elev);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+/* Always-dark overrides for Bootstrap components */
+#fc-app .card { 
+  background: var(--elev); 
+  border: 1px solid var(--border); 
+  color: var(--text);
+  border-radius: 12px;
+}
+#fc-app .card .text-muted { color: var(--muted) !important; }
+#fc-app .nav-tabs { 
+  border-bottom: 1px solid var(--border); 
+}
+#fc-app .nav-tabs .nav-link { 
+  color: var(--text); 
+  background: transparent; 
+  border: 1px solid transparent;
+  border-radius: 8px 8px 0 0;
+}
+#fc-app .nav-tabs .nav-link:hover {
+  border-color: var(--border);
+  background: var(--elev);
+}
+#fc-app .nav-tabs .nav-link.active { 
+  color: var(--brand); 
+  background: var(--elev); 
+  border-color: var(--border) var(--border) var(--elev);
+  font-weight: 600;
+}
+#fc-app .form-control, 
+#fc-app textarea, 
+#fc-app input[type="text"], 
+#fc-app input[type="number"], 
+#fc-app input[type="url"], 
+#fc-app input[type="email"] {
+  background: var(--bg); 
+  color: var(--text); 
+  border: 1px solid var(--border);
+}
+#fc-app .form-control::placeholder, 
+#fc-app textarea::placeholder { 
+  color: var(--muted); 
+}
+#fc-app .form-control:focus, 
+#fc-app textarea:focus { 
+  outline: 2px solid transparent; 
+  box-shadow: 0 0 0 3px var(--ring); 
+  border-color: var(--brand); 
+  background: var(--bg);
+}
+#fc-app .progress { 
+  background: #0f1117; 
+  border: 1px solid var(--border);
+  height: 30px;
+  border-radius: 8px;
+}
+#fc-app .progress-bar {
+  border-radius: 8px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+#fc-app .search-results-list { 
+  background: var(--elev); 
+  border: 1px solid var(--border); 
+  color: var(--text);
+  border-radius: 12px;
+  padding: 1rem;
+  margin-top: 1rem;
+}
+#fc-app .search-result-item { 
+  border-bottom: 1px solid var(--border);
+  padding: 1rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border-radius: 8px;
+  margin-bottom: 0.5rem;
+}
+#fc-app .search-result-item:hover { 
+  background: var(--bg);
+  transform: translateX(5px);
+}
+#fc-app .search-result-item:last-child {
+  border-bottom: none;
+}
+#fc-app .search-result-title {
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+#fc-app .search-result-snippet {
+  color: var(--muted);
+  font-size: 0.9rem;
+  margin-bottom: 0.5rem;
+}
+#fc-app .search-result-url {
+  color: var(--brand);
+  font-size: 0.85rem;
+}
+#fc-app .badge {
+  padding: 0.35em 0.65em;
+  font-size: 0.75em;
+  font-weight: 700;
+  border-radius: 6px;
+  display: inline-block;
+}
+#fc-app .badge-success {
+  background-color: var(--accent);
+  color: white;
+}
+#fc-app .badge-danger {
+  background-color: var(--danger);
+  color: white;
+}
+
+/* Result Box */
+#fc-app .result-box {
+  margin-top: 2rem;
+  padding: 2rem;
+  border-radius: 12px;
+  animation: slideIn 0.4s ease;
+}
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+#fc-app .result-header {
+  margin-bottom: 1.5rem;
+}
+#fc-app .result-confidence {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+/* Info Cards */
+#fc-app .info-card {
+  background: var(--elev);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 2rem;
+  height: 100%;
+  transition: all 0.3s ease;
+}
+#fc-app .info-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--brand);
+  box-shadow: 0 8px 20px rgba(79, 140, 255, 0.15);
+}
+#fc-app .info-icon {
+  width: 60px;
+  height: 60px;
+  background: linear-gradient(135deg, var(--brand), var(--accent));
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1rem;
+}
+#fc-app .info-icon i {
+  font-size: 1.5rem;
+  color: white;
+}
+
+/* Steps */
+#fc-app .steps {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+#fc-app .step-item {
+  display: flex;
+  gap: 1.5rem;
+  align-items: flex-start;
+}
+#fc-app .step-number {
+  width: 50px;
+  height: 50px;
+  background: linear-gradient(135deg, var(--brand), var(--accent));
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 1.2rem;
+  color: white;
+  flex-shrink: 0;
+}
+#fc-app .step-content h4 {
+  margin-bottom: 0.5rem;
+}
+
+/* FAQ */
+#fc-app .faq-section {
+  max-width: 800px;
+  margin: 0 auto;
+}
+#fc-app .faq-item {
+  background: var(--elev);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  margin-bottom: 1rem;
+  overflow: hidden;
+}
+#fc-app .faq-question {
+  padding: 1.5rem;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: all 0.2s ease;
+}
+#fc-app .faq-question:hover {
+  background: var(--bg);
+}
+#fc-app .faq-question h3 {
+  margin: 0;
+  font-size: 1.1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+#fc-app .faq-question i.fa-chevron-down {
+  transition: transform 0.3s ease;
+  color: var(--muted);
+}
+#fc-app .faq-question[aria-expanded="true"] i.fa-chevron-down {
+  transform: rotate(180deg);
+}
+#fc-app .faq-answer {
+  padding: 0 1.5rem 1.5rem;
+  color: var(--muted);
+}
+#fc-app .faq-answer ul {
+  margin-top: 0.5rem;
+  padding-left: 1.5rem;
+}
+
+/* Statistics */
+#fc-app .stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+#fc-app .stat-card {
+  background: var(--elev);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 2rem;
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  transition: all 0.3s ease;
+}
+#fc-app .stat-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--brand);
+  box-shadow: 0 8px 20px rgba(79, 140, 255, 0.2);
+}
+#fc-app .stat-icon {
+  width: 60px;
+  height: 60px;
+  background: linear-gradient(135deg, var(--brand), var(--accent));
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+#fc-app .stat-icon i {
+  font-size: 1.5rem;
+  color: white;
+}
+#fc-app .stat-content h3 {
+  font-size: 2rem;
+  font-weight: 800;
+  margin: 0;
+  background: linear-gradient(135deg, var(--brand), var(--accent));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+#fc-app .stat-content p {
+  color: var(--muted);
+  margin: 0;
+}
+
+/* Contact */
+#fc-app .contact-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+#fc-app .contact-item {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+}
+#fc-app .contact-icon {
+  width: 50px;
+  height: 50px;
+  background: linear-gradient(135deg, var(--brand), var(--accent));
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+#fc-app .contact-icon i {
+  color: white;
+  font-size: 1.2rem;
+}
+
+/* Enhanced Footer */
+#fc-app .site-footer { 
+  border-top: 1px solid var(--border); 
+  padding: 3rem 0 1.5rem; 
+  background: var(--elev);
+  margin-top: 4rem;
+}
+#fc-app .footer-content {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2rem;
+  margin-bottom: 2rem;
+}
+#fc-app .footer-section h4 {
+  margin-bottom: 1rem;
+  font-size: 1.1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+#fc-app .footer-section ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+#fc-app .footer-section ul li {
+  margin-bottom: 0.5rem;
+}
+#fc-app .footer-section ul li a {
+  color: var(--muted);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: color 0.2s ease;
+}
+#fc-app .footer-section ul li a:hover {
+  color: var(--brand);
+}
+#fc-app .social-links {
+  display: flex;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+#fc-app .social-links a {
+  width: 40px;
+  height: 40px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text);
+  transition: all 0.3s ease;
+}
+#fc-app .social-links a:hover {
+  background: var(--brand);
+  border-color: var(--brand);
+  transform: translateY(-3px);
+  color: white;
+}
+#fc-app .newsletter-form {
+  margin-top: 1rem;
+}
+#fc-app .footer-bottom {
+  text-align: center;
+  padding-top: 2rem;
+  border-top: 1px solid var(--border);
+}
+#fc-app .footer-bottom p {
+  margin: 0.5rem 0;
+}
+
+/* Team Cards */
+#fc-app .team-card {
+  background: var(--elev);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 2rem;
+  text-align: center;
+  height: 100%;
+  transition: all 0.3s ease;
+}
+#fc-app .team-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--brand);
+  box-shadow: 0 8px 20px rgba(79, 140, 255, 0.2);
+}
+#fc-app .team-avatar {
+  width: 120px;
+  height: 120px;
+  background: linear-gradient(135deg, var(--brand), var(--accent));
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 1rem;
+  overflow: hidden;
+}
+#fc-app .team-avatar i {
+  font-size: 2rem;
+  color: white;
+}
+#fc-app .team-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+#fc-app .team-role {
+  color: var(--muted);
+  font-size: 0.9rem;
+  margin-bottom: 1rem;
+}
+#fc-app .team-contact {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+}
+#fc-app .team-contact p {
+  margin: 0.5rem 0;
+  font-size: 0.9rem;
+}
+#fc-app .team-contact a {
+  color: var(--brand);
+  text-decoration: none;
+}
+#fc-app .team-contact a:hover {
+  text-decoration: underline;
+}
+
+/* Info Items */
+#fc-app .info-item {
+  margin-bottom: 1.5rem;
+}
+#fc-app .info-item h5 {
+  margin-bottom: 0.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--brand);
+}
+#fc-app .info-item p {
+  margin: 0;
+  color: var(--text);
+}
+
+/* Help Steps */
+#fc-app .help-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+#fc-app .help-step {
+  display: flex;
+  gap: 1.5rem;
+  align-items: flex-start;
+}
+#fc-app .help-step-number {
+  width: 40px;
+  height: 40px;
+  background: linear-gradient(135deg, var(--brand), var(--accent));
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  color: white;
+  flex-shrink: 0;
+}
+#fc-app .help-step-content h4 {
+  margin-bottom: 0.5rem;
+}
+
+/* Method Stats */
+#fc-app .method-stats {
+  margin-top: 1rem;
+}
+
+/* Utility Classes */
+#fc-app .muted { color: var(--muted); }
+#fc-app .page-section[hidden] { display: none !important; }
+
+/* Responsive */
+@media (max-width: 768px) {
+  #fc-app .hero-title {
+    font-size: 2rem;
+  }
+  #fc-app .hero-features {
+    grid-template-columns: 1fr;
+  }
+  #fc-app .stats-grid {
+    grid-template-columns: 1fr;
+  }
+  #fc-app .footer-content {
+    grid-template-columns: 1fr;
+  }
+  #fc-app .step-item {
+    flex-direction: column;
+  }
+  #fc-app .help-step {
+    flex-direction: column;
+    text-align: center;
+  }
+  #fc-app .team-card {
+    margin-bottom: 1rem;
+  }
+  #fc-app .contact-item {
+    flex-direction: column;
+    text-align: center;
+  }
+  #fc-app .contact-icon {
+    margin: 0 auto 1rem;
+  }
+}

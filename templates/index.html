@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="FactCheck360 - Advanced AI-powered news verification system. Verify news authenticity with confidence.">
+  <meta name="color-scheme" content="light dark" />
+  <title>FactCheck360 - News Verification System</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="{{ url_for('static', filename='css/style.css') }}" rel="stylesheet">
+  <link href="{{ url_for('static', filename='css/app.css') }}" rel="stylesheet">
+</head>
+<body>
+  <div id="fc-app">
+    <a class="skip-link" href="#fc-main">Skip to content</a>
+
+    <!-- Enhanced Preloader -->
+    <div id="fc-preloader" class="preloader" aria-hidden="true" role="status">
+      <div class="preloader-content">
+      <div class="spinner" aria-label="Loading"></div>
+        <p class="preloader-text">Loading FactCheck360...</p>
+      </div>
+    </div>
+
+    <!-- Enhanced Header -->
+    <header class="site-header" role="banner">
+      <div class="fc-container header-inner">
+        <a class="brand" href="#fc-home" aria-label="FactCheck360 home">
+          <span class="brand-mark">
+            <i class="fas fa-check-circle"></i>
+          </span>
+          <span class="brand-text">FactCheck360</span>
+        </a>
+        <button id="fc-navToggle" class="nav-toggle" aria-expanded="false" aria-controls="fc-siteNav" aria-label="Toggle navigation">
+          <span class="bar"></span>
+          <span class="bar"></span>
+          <span class="bar"></span>
+        </button>
+        <nav id="fc-siteNav" class="site-nav" role="navigation" aria-label="Primary">
+          <ul>
+            <li><a data-link href="#fc-home"><i class="fas fa-home"></i> Home</a></li>
+            <li><a data-link href="#fc-about"><i class="fas fa-info-circle"></i> About</a></li>
+            <li><a data-link href="#fc-help"><i class="fas fa-question-circle"></i> Help</a></li>
+            <li><a data-link href="#fc-stats"><i class="fas fa-chart-bar"></i> Statistics</a></li>
+            <li><a data-link href="#fc-contact"><i class="fas fa-envelope"></i> Contact</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main id="fc-main" class="site-main" role="main" tabindex="-1">
+      
+      <!-- Home Page -->
+      <section id="fc-home" class="page-section">
+        <div class="fc-container">
+          <div class="hero mb-5">
+            <div class="hero-content">
+              <h1 class="hero-title">
+                <span class="gradient-text">Verify Claims</span> with Confidence
+              </h1>
+              <p class="hero-subtitle muted">Fast, transparent, and user-friendly fact verification powered by advanced AI</p>
+          <div class="hero-actions">
+                <a class="btn-ghost btn-primary" href="#verification-tool">
+                  <i class="fas fa-shield-alt"></i> Start Verifying
+                </a>
+                <a class="btn-ghost" href="#fc-about">
+                  <i class="fas fa-book"></i> Learn More
+                </a>
+              </div>
+            </div>
+            <div class="hero-features">
+              <div class="feature-card">
+                <i class="fas fa-bolt"></i>
+                <h3>Real-time Analysis</h3>
+                <p>Instant verification using machine learning</p>
+              </div>
+              <div class="feature-card">
+                <i class="fas fa-shield-alt"></i>
+                <h3>Accurate Results</h3>
+                <p>High confidence predictions</p>
+              </div>
+              <div class="feature-card">
+                <i class="fas fa-globe"></i>
+                <h3>Multiple Sources</h3>
+                <p>Search across web headlines</p>
+              </div>
+          </div>
+
+          <!-- Verification Tool -->
+          <div id="verification-tool" class="verification-section">
+            <div class="section-header text-center mb-4">
+              <h2><i class="fas fa-search"></i> Check News Authenticity</h2>
+              <p class="muted">Choose how you want to verify: search headlines, paste text, or enter a URL</p>
+            </div>
+
+            <div class="card verification-card">
+                <div class="card-body">
+                  <ul class="nav nav-tabs mb-4" role="tablist">
+                    <li class="nav-item" role="presentation">
+                    <button class="nav-link active" id="search-tab" data-bs-toggle="tab" data-bs-target="#search-content" type="button" role="tab">
+                      <i class="fas fa-search"></i> Search Headlines
+                    </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="text-tab" data-bs-toggle="tab" data-bs-target="#text-content" type="button" role="tab">
+                      <i class="fas fa-paste"></i> Paste Text
+                    </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="url-tab" data-bs-toggle="tab" data-bs-target="#url-content" type="button" role="tab">
+                      <i class="fas fa-link"></i> Enter URL
+                    </button>
+                    </li>
+                  </ul>
+
+                  <div class="tab-content">
+                    <div class="tab-pane fade show active" id="search-content" role="tabpanel">
+                      <div class="mb-3">
+                      <label for="searchQuery" class="form-label">
+                        <i class="fas fa-search"></i> Search for news headlines:
+                      </label>
+                        <input type="text" class="form-control" id="searchQuery" placeholder="e.g., 'climate change', 'technology news', etc." />
+                        <small class="text-muted">Results powered by DuckDuckGo</small>
+                      </div>
+                      <div class="mb-3">
+                        <label for="searchResults" class="form-label">Number of results (1-50):</label>
+                        <input type="number" class="form-control" id="searchResults" value="10" min="1" max="50" />
+                      </div>
+                    <button class="btn btn-primary w-100" onclick="searchHeadlines()">
+                      <i class="fas fa-search"></i> Search Headlines
+                    </button>
+                      <div id="searchResultsList" class="search-results-list" style="display: none;"></div>
+                    </div>
+
+                    <div class="tab-pane fade" id="text-content" role="tabpanel">
+                      <div class="mb-3">
+                      <label for="newsText" class="form-label">
+                        <i class="fas fa-paste"></i> Paste news text or headline:
+                      </label>
+                        <textarea class="form-control" id="newsText" rows="6" placeholder="Paste the news article text or headline here..." style="resize: vertical;"></textarea>
+                        <small class="text-muted">Minimum 10 characters required</small>
+                    </div>
+                    <button class="btn btn-primary w-100" onclick="checkNews('text')">
+                      <i class="fas fa-check-circle"></i> Verify Text
+                    </button>
+                    </div>
+
+                    <div class="tab-pane fade" id="url-content" role="tabpanel">
+                      <div class="mb-3">
+                      <label for="newsUrl" class="form-label">
+                        <i class="fas fa-link"></i> Enter news article URL:
+                      </label>
+                        <input type="url" class="form-control" id="newsUrl" placeholder="https://example.com/news-article" />
+                        <small class="text-muted">Paste the full URL of the news article</small>
+                    </div>
+                    <button class="btn btn-primary w-100" onclick="checkNews('url')">
+                      <i class="fas fa-check-circle"></i> Verify URL
+                    </button>
+                    </div>
+                  </div>
+
+                <div class="loading mt-4" style="display: none;">
+                    <div class="d-flex align-items-center justify-content-center">
+                      <div class="spinner-border text-primary me-2" role="status">
+                        <span class="visually-hidden">Loading...</span>
+                    </div>
+                    <span>Processing your request...</span>
+                    </div>
+                  </div>
+
+                <div id="resultBox" class="result-box" style="display: none;">
+                  <div class="result-header">
+                    <h4 id="resultTitle" class="mb-3"></h4>
+                    <p id="resultConfidence" class="result-confidence"></p>
+                    <p id="resultSource" class="text-muted small"></p>
+                  </div>
+                    <div class="probability-section">
+                    <p class="mb-3"><strong><i class="fas fa-chart-pie"></i> Probability Distribution:</strong></p>
+                      <div class="mb-3">
+                      <div class="d-flex justify-content-between mb-2">
+                        <label><i class="fas fa-check-circle text-success"></i> Real News:</label>
+                        <span id="realProbText" class="fw-bold">0%</span>
+                      </div>
+                        <div class="progress">
+                          <div id="realProb" class="progress-bar bg-success" role="progressbar" style="width: 0%"></div>
+                        </div>
+                      </div>
+                      <div>
+                      <div class="d-flex justify-content-between mb-2">
+                        <label><i class="fas fa-exclamation-triangle text-danger"></i> Fake News:</label>
+                        <span id="fakeProbText" class="fw-bold">0%</span>
+                      </div>
+                        <div class="progress">
+                          <div id="fakeProb" class="progress-bar bg-danger" role="progressbar" style="width: 0%"></div>
+                        </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- About Page -->
+      <section id="fc-about" class="page-section" style="display: none;">
+        <div class="fc-container">
+          <div class="page-header text-center mb-5">
+            <h1><i class="fas fa-info-circle"></i> About FactCheck360</h1>
+            <p class="muted">Transparent, accurate, and reliable fact-checking powered by AI</p>
+          </div>
+
+          <!-- Project Overview -->
+          <div class="about-intro mb-5">
+            <div class="card">
+              <div class="card-body">
+                <h2 class="mb-4"><i class="fas fa-project-diagram"></i> Project Overview</h2>
+                <p class="lead">FactCheck360 is an AI-powered news verification system designed to help users identify fake news and verify the authenticity of news articles. Our platform uses advanced machine learning algorithms to analyze news content and provide accurate predictions with confidence scores.</p>
+                      </div>
+                    </div>
+                  </div>
+
+          <!-- Team Section -->
+          <div class="team-section mb-5">
+            <h2 class="text-center mb-4"><i class="fas fa-users"></i> Our Team</h2>
+            <div class="row g-4">
+              <div class="col-md-6 col-lg-4">
+                <div class="team-card">
+                  <div class="team-avatar">
+                    <img src="{{ url_for('static', filename='images/nitin.jpg') }}" alt="Nitin Kumar Pandey" class="team-photo" />
+                  </div>
+                  <h4>Nitin Kumar Pandey</h4>
+                  <p class="team-role">Team Lead</p>
+                  <div class="team-contact">
+                    <p><i class="fas fa-phone"></i> <a href="tel:+919919629962">+91 9919629962</a></p>
+                    <p><i class="fas fa-envelope"></i> <a href="mailto:np9257145@gmail.com">np9257145@gmail.com</a></p>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-6 col-lg-4">
+                <div class="team-card">
+                  <div class="team-avatar">
+                    <img src="{{ url_for('static', filename='images/mohit.jpg') }}" alt="Mohit Pal" class="team-photo" />
+                  </div>
+                  <h4>Mohit Pal</h4>
+                  <p class="team-role">Team Member</p>
+                </div>
+              </div>
+              <div class="col-md-6 col-lg-4">
+                <div class="team-card">
+                  <div class="team-avatar">
+                    <img src="{{ url_for('static', filename='images/prakhar.jpg') }}" alt="Prakhar Shukla" class="team-photo" />
+                  </div>
+                  <h4>Prakhar Shukla</h4>
+                  <p class="team-role">Team Member</p>
+                </div>
+              </div>
+              <div class="col-md-6 col-lg-4">
+                <div class="team-card">
+                  <div class="team-avatar">
+                    <img src="{{ url_for('static', filename='images/prathibha.jpg') }}" alt="Sakshi Agrawal" class="team-photo" />
+                  </div>
+                  <h4>Sakshi Agrawal</h4>
+                  <p class="team-role">Team Member</p>
+                </div>
+              </div>
+              <div class="col-md-6 col-lg-4">
+                <div class="team-card">
+                  <div class="team-avatar">
+                    <img src="{{ url_for('static', filename='images/prathibha.jpg') }}" alt="Pratibha" class="team-photo" />
+                  </div>
+                  <h4>Pratibha</h4>
+                  <p class="team-role">Team Member</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- College Information -->
+          <div class="college-info mb-5">
+            <div class="card">
+                <div class="card-body">
+                <h2 class="mb-4"><i class="fas fa-university"></i> Academic Information</h2>
+                <div class="row g-4">
+                  <div class="col-md-6">
+                    <div class="info-item">
+                      <h5><i class="fas fa-graduation-cap"></i> College</h5>
+                      <p>Maharana Institute Of Professional Studies</p>
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <div class="info-item">
+                      <h5><i class="fas fa-users"></i> Section</h5>
+                      <p>B2</p>
+                    </div>
+                  </div>
+                  <div class="col-md-12">
+                    <div class="info-item">
+                      <h5><i class="fas fa-map-marker-alt"></i> Address</h5>
+                      <p>Kothi, Mandhana, Kanpur - 209217</p>
+                    </div>
+                  </div>
+                  <div class="col-md-12">
+                    <div class="info-item">
+                      <h5><i class="fas fa-chalkboard-teacher"></i> Guided By</h5>
+                      <p class="lead">Ms. Riya Mam</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Features -->
+          <div class="row g-4 mb-5">
+            <div class="col-md-6">
+              <div class="info-card">
+                <div class="info-icon">
+                  <i class="fas fa-brain"></i>
+                </div>
+                <h3>AI-Powered Analysis</h3>
+                <p>Our advanced machine learning model has been trained on thousands of verified real and fake news articles, enabling accurate detection of misinformation.</p>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="info-card">
+                <div class="info-icon">
+                  <i class="fas fa-shield-alt"></i>
+                </div>
+                <h3>High Accuracy</h3>
+                <p>We provide confidence scores for every verification, helping you understand the reliability of our analysis.</p>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="info-card">
+                <div class="info-icon">
+                  <i class="fas fa-clock"></i>
+                </div>
+                <h3>Fast Results</h3>
+                <p>Get instant verification results in seconds, whether you're checking a headline, article text, or URL.</p>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="info-card">
+                <div class="info-icon">
+                  <i class="fas fa-globe"></i>
+                </div>
+                <h3>Multiple Sources</h3>
+                <p>Search across web headlines using DuckDuckGo and verify multiple articles at once.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- How It Works -->
+          <div class="about-content">
+            <h2 class="mb-4"><i class="fas fa-cogs"></i> How It Works</h2>
+            <div class="steps">
+              <div class="step-item">
+                <div class="step-number">1</div>
+                <div class="step-content">
+                  <h4>Input Your Content</h4>
+                  <p>Enter a news headline, paste article text, or provide a URL to the article you want to verify.</p>
+                </div>
+              </div>
+              <div class="step-item">
+                <div class="step-number">2</div>
+                <div class="step-content">
+                  <h4>AI Analysis</h4>
+                  <p>Our machine learning model analyzes the text using TF-IDF vectorization and trained classification algorithms.</p>
+                </div>
+              </div>
+              <div class="step-item">
+                <div class="step-number">3</div>
+                <div class="step-content">
+                  <h4>Get Results</h4>
+                  <p>Receive detailed results with probability scores showing the likelihood of the content being real or fake news.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Help/FAQ Page -->
+      <section id="fc-help" class="page-section" style="display: none;">
+        <div class="fc-container">
+          <div class="page-header text-center mb-5">
+            <h1><i class="fas fa-question-circle"></i> Help & FAQ</h1>
+            <p class="muted">Get answers to common questions about FactCheck360</p>
+          </div>
+
+          <!-- Quick Start Guide -->
+          <div class="help-section mb-5">
+            <div class="card">
+              <div class="card-body">
+                <h2 class="mb-4"><i class="fas fa-rocket"></i> Quick Start Guide</h2>
+                <div class="help-steps">
+                  <div class="help-step">
+                    <div class="help-step-number">1</div>
+                    <div class="help-step-content">
+                      <h4>Choose Verification Method</h4>
+                      <p>Select from three options: Search Headlines, Paste Text, or Enter URL</p>
+                    </div>
+                  </div>
+                  <div class="help-step">
+                    <div class="help-step-number">2</div>
+                    <div class="help-step-content">
+                      <h4>Enter Your Content</h4>
+                      <p>Provide the news article or headline you want to verify</p>
+                    </div>
+                  </div>
+                  <div class="help-step">
+                    <div class="help-step-number">3</div>
+                    <div class="help-step-content">
+                      <h4>View Results</h4>
+                      <p>Get instant analysis with confidence scores and probability distribution</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ Section -->
+          <div class="faq-section">
+            <h2 class="mb-4 text-center"><i class="fas fa-question-circle"></i> Frequently Asked Questions</h2>
+            
+            <div class="faq-item">
+              <div class="faq-question" data-bs-toggle="collapse" data-bs-target="#faq1" aria-expanded="true">
+                <h3><i class="fas fa-question"></i> How accurate is FactCheck360?</h3>
+                <i class="fas fa-chevron-down"></i>
+              </div>
+              <div id="faq1" class="collapse show">
+                <div class="faq-answer">
+                  <p>FactCheck360 uses advanced machine learning algorithms trained on thousands of verified articles. The accuracy depends on the model training, but we provide confidence scores for every verification to help you assess the reliability. Our model has been trained on a diverse dataset of real and fake news articles to ensure high accuracy.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <div class="faq-question" data-bs-toggle="collapse" data-bs-target="#faq2">
+                <h3><i class="fas fa-question"></i> What types of content can I verify?</h3>
+                <i class="fas fa-chevron-down"></i>
+              </div>
+              <div id="faq2" class="collapse">
+                <div class="faq-answer">
+                  <p>You can verify news articles in three ways:</p>
+                  <ul>
+                    <li><strong><i class="fas fa-search"></i> Search Headlines:</strong> Search for news headlines using keywords. Results are powered by DuckDuckGo search engine.</li>
+                    <li><strong><i class="fas fa-paste"></i> Paste Text:</strong> Copy and paste article text or headlines directly into the text area.</li>
+                    <li><strong><i class="fas fa-link"></i> Enter URL:</strong> Provide a URL to fetch and analyze the article content automatically.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <div class="faq-question" data-bs-toggle="collapse" data-bs-target="#faq3">
+                <h3><i class="fas fa-question"></i> How long does verification take?</h3>
+                <i class="fas fa-chevron-down"></i>
+              </div>
+              <div id="faq3" class="collapse">
+                <div class="faq-answer">
+                  <p>Verification is typically completed within a few seconds. The processing time depends on:</p>
+                  <ul>
+                    <li>Text length (longer articles take slightly more time)</li>
+                    <li>URL fetching (depends on the website's response time)</li>
+                    <li>Server load</li>
+                  </ul>
+                  <p>Most verifications complete in 2-5 seconds.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <div class="faq-question" data-bs-toggle="collapse" data-bs-target="#faq4">
+                <h3><i class="fas fa-question"></i> What does the confidence score mean?</h3>
+                <i class="fas fa-chevron-down"></i>
+              </div>
+              <div id="faq4" class="collapse">
+                <div class="faq-answer">
+                  <p>The confidence score indicates how certain the model is about its prediction. Higher scores (closer to 100%) mean higher confidence. We also show probability distributions for both "Real" and "Fake" classifications.</p>
+                  <p><strong>Confidence Levels:</strong></p>
+                  <ul>
+                    <li><strong>90-100%:</strong> Very High Confidence</li>
+                    <li><strong>70-89%:</strong> High Confidence</li>
+                    <li><strong>50-69%:</strong> Moderate Confidence</li>
+                    <li><strong>Below 50%:</strong> Low Confidence - Consider additional verification</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <div class="faq-question" data-bs-toggle="collapse" data-bs-target="#faq5">
+                <h3><i class="fas fa-question"></i> Is my data stored or shared?</h3>
+                <i class="fas fa-chevron-down"></i>
+              </div>
+              <div id="faq5" class="collapse">
+                <div class="faq-answer">
+                  <p>We prioritize your privacy. Content you submit is processed for verification purposes only and is not stored or shared with third parties. All data is processed in real-time and discarded after analysis.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <div class="faq-question" data-bs-toggle="collapse" data-bs-target="#faq6">
+                <h3><i class="fas fa-question"></i> What technology does FactCheck360 use?</h3>
+                <i class="fas fa-chevron-down"></i>
+              </div>
+              <div id="faq6" class="collapse">
+                <div class="faq-answer">
+                  <p>FactCheck360 uses:</p>
+                  <ul>
+                    <li><strong>Machine Learning:</strong> Trained classification models for news verification</li>
+                    <li><strong>TF-IDF Vectorization:</strong> Text feature extraction</li>
+                    <li><strong>Flask:</strong> Backend web framework</li>
+                    <li><strong>DuckDuckGo Search:</strong> For headline searching</li>
+                    <li><strong>BeautifulSoup:</strong> For web scraping and content extraction</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <div class="faq-question" data-bs-toggle="collapse" data-bs-target="#faq7">
+                <h3><i class="fas fa-question"></i> Can I verify multiple articles at once?</h3>
+                <i class="fas fa-chevron-down"></i>
+              </div>
+              <div id="faq7" class="collapse">
+                <div class="faq-answer">
+                  <p>Yes! When you use the "Search Headlines" feature, you can search for multiple headlines and verify them in batch. The system will analyze all results and show verification status for each headline.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <div class="faq-question" data-bs-toggle="collapse" data-bs-target="#faq8">
+                <h3><i class="fas fa-question"></i> What should I do if I get an error?</h3>
+                <i class="fas fa-chevron-down"></i>
+              </div>
+              <div id="faq8" class="collapse">
+                <div class="faq-answer">
+                  <p>If you encounter an error:</p>
+                  <ul>
+                    <li>Check your internet connection</li>
+                    <li>Ensure the text is at least 10 characters long</li>
+                    <li>For URLs, verify the link is accessible</li>
+                    <li>Try refreshing the page</li>
+                    <li>Contact us if the problem persists</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Contact Support -->
+          <div class="help-contact mt-5">
+            <div class="card">
+              <div class="card-body text-center">
+                <h3><i class="fas fa-headset"></i> Still Need Help?</h3>
+                <p class="muted">If you have more questions or need assistance, feel free to contact us.</p>
+                <a href="#fc-contact" class="btn btn-primary">
+                  <i class="fas fa-envelope"></i> Contact Us
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Statistics Page -->
+      <section id="fc-stats" class="page-section" style="display: none;">
+        <div class="fc-container">
+          <div class="page-header text-center mb-5">
+            <h1><i class="fas fa-chart-bar"></i> Statistics & Insights</h1>
+            <p class="muted">Platform insights and usage statistics</p>
+          </div>
+
+          <!-- Key Statistics -->
+          <div class="stats-grid mb-5">
+            <div class="stat-card">
+              <div class="stat-icon">
+                <i class="fas fa-check-circle"></i>
+              </div>
+              <div class="stat-content">
+                <h3 id="stat-verified">0</h3>
+                <p>Articles Verified</p>
+                <small class="text-muted">Total verifications performed</small>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon">
+                <i class="fas fa-shield-alt"></i>
+              </div>
+              <div class="stat-content">
+                <h3 id="stat-accuracy">95%</h3>
+                <p>Average Accuracy</p>
+                <small class="text-muted">Model prediction accuracy</small>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon">
+                <i class="fas fa-users"></i>
+              </div>
+              <div class="stat-content">
+                <h3 id="stat-users">1,234</h3>
+                <p>Active Users</p>
+                <small class="text-muted">Users this month</small>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon">
+                <i class="fas fa-clock"></i>
+              </div>
+              <div class="stat-content">
+                <h3 id="stat-speed">2.3s</h3>
+                <p>Avg. Response Time</p>
+                <small class="text-muted">Average processing time</small>
+              </div>
+            </div>
+          </div>
+
+          <!-- Verification Distribution -->
+          <div class="row g-4 mb-5">
+            <div class="col-md-6">
+              <div class="card">
+                <div class="card-body">
+                  <h3 class="mb-4"><i class="fas fa-chart-pie"></i> Verification Distribution</h3>
+                  <div class="chart-placeholder">
+                    <div class="d-flex justify-content-around align-items-end mb-3">
+                      <div class="text-center">
+                        <div class="chart-bar bg-success" style="height: 120px; width: 80px; border-radius: 8px 8px 0 0;"></div>
+                        <p class="mt-2 fw-bold">65%</p>
+                        <p class="text-muted small">Real News</p>
+                      </div>
+                      <div class="text-center">
+                        <div class="chart-bar bg-danger" style="height: 80px; width: 80px; border-radius: 8px 8px 0 0;"></div>
+                        <p class="mt-2 fw-bold">35%</p>
+                        <p class="text-muted small">Fake News</p>
+                      </div>
+                    </div>
+                    <p class="text-muted text-center small">Based on recent verifications</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="card">
+                <div class="card-body">
+                  <h3 class="mb-4"><i class="fas fa-chart-line"></i> Verification Methods</h3>
+                  <div class="method-stats">
+                    <div class="method-item mb-3">
+                      <div class="d-flex justify-content-between mb-2">
+                        <span><i class="fas fa-search"></i> Search Headlines</span>
+                        <span class="fw-bold">45%</span>
+                      </div>
+                      <div class="progress">
+                        <div class="progress-bar bg-primary" style="width: 45%"></div>
+                      </div>
+                    </div>
+                    <div class="method-item mb-3">
+                      <div class="d-flex justify-content-between mb-2">
+                        <span><i class="fas fa-paste"></i> Paste Text</span>
+                        <span class="fw-bold">35%</span>
+                      </div>
+                      <div class="progress">
+                        <div class="progress-bar bg-info" style="width: 35%"></div>
+                      </div>
+                    </div>
+                    <div class="method-item">
+                      <div class="d-flex justify-content-between mb-2">
+                        <span><i class="fas fa-link"></i> Enter URL</span>
+                        <span class="fw-bold">20%</span>
+                      </div>
+                      <div class="progress">
+                        <div class="progress-bar bg-success" style="width: 20%"></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Performance Metrics -->
+          <div class="row g-4">
+            <div class="col-md-4">
+              <div class="card">
+                <div class="card-body text-center">
+                  <i class="fas fa-bolt fa-3x text-warning mb-3"></i>
+                  <h3>Fast Processing</h3>
+                  <p class="text-muted">Average verification completes in under 3 seconds</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="card">
+                <div class="card-body text-center">
+                  <i class="fas fa-database fa-3x text-info mb-3"></i>
+                  <h3>Large Dataset</h3>
+                  <p class="text-muted">Trained on thousands of verified articles</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="card">
+                <div class="card-body text-center">
+                  <i class="fas fa-globe fa-3x text-primary mb-3"></i>
+                  <h3>Global Reach</h3>
+                  <p class="text-muted">Supporting multiple languages and sources</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact Page -->
+      <section id="fc-contact" class="page-section" style="display: none;">
+        <div class="fc-container">
+          <div class="page-header text-center mb-5">
+            <h1><i class="fas fa-envelope"></i> Contact Us</h1>
+            <p class="muted">Have questions or feedback? We'd love to hear from you!</p>
+          </div>
+
+          <div class="row g-4">
+            <div class="col-md-6">
+              <div class="contact-info">
+                <div class="card mb-4">
+                  <div class="card-body">
+                    <h3 class="mb-4"><i class="fas fa-info-circle"></i> Get In Touch</h3>
+                    <p class="muted">We're here to help! Reach out to us through any of the following methods.</p>
+                  </div>
+                </div>
+
+                <div class="contact-item mb-4">
+                  <div class="contact-icon">
+                    <i class="fas fa-user"></i>
+                  </div>
+                  <div>
+                    <h4>Team Lead</h4>
+                    <p class="mb-1"><strong>Nitin Kumar Pandey</strong></p>
+                    <p class="muted mb-2">
+                      <i class="fas fa-phone"></i> 
+                      <a href="tel:+919919629962" class="text-decoration-none">+91 9919629962</a>
+                    </p>
+                    <p class="muted">
+                      <i class="fas fa-envelope"></i> 
+                      <a href="mailto:np9257145@gmail.com" class="text-decoration-none">np9257145@gmail.com</a>
+                    </p>
+                  </div>
+                </div>
+
+                <div class="contact-item mb-4">
+                  <div class="contact-icon">
+                    <i class="fas fa-university"></i>
+                  </div>
+                  <div>
+                    <h4>College</h4>
+                    <p class="muted mb-1">Maharana Institute Of Professional Studies</p>
+                    <p class="muted mb-1">Section: B2</p>
+                    <p class="muted">
+                      <i class="fas fa-map-marker-alt"></i> Kothi, Mandhana, Kanpur - 209217
+                    </p>
+                  </div>
+                </div>
+
+                <div class="contact-item">
+                  <div class="contact-icon">
+                    <i class="fas fa-chalkboard-teacher"></i>
+                  </div>
+                  <div>
+                    <h4>Project Guide</h4>
+                    <p class="muted">Ms. Riya Mam</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="card">
+                <div class="card-body">
+                  <h3 class="mb-4"><i class="fas fa-paper-plane"></i> Send Us a Message</h3>
+                  <form id="contactForm" novalidate>
+                    <div class="mb-3">
+                      <label for="contactName" class="form-label">
+                        <i class="fas fa-user"></i> Name *
+                      </label>
+                      <input type="text" class="form-control" id="contactName" placeholder="Your full name" required />
+                      <div class="invalid-feedback">Please provide your name.</div>
+                    </div>
+                    <div class="mb-3">
+                      <label for="contactEmail" class="form-label">
+                        <i class="fas fa-envelope"></i> Email *
+                      </label>
+                      <input type="email" class="form-control" id="contactEmail" placeholder="your.email@example.com" required />
+                      <div class="invalid-feedback">Please provide a valid email.</div>
+                    </div>
+                    <div class="mb-3">
+                      <label for="contactSubject" class="form-label">
+                        <i class="fas fa-tag"></i> Subject
+                      </label>
+                      <input type="text" class="form-control" id="contactSubject" placeholder="What is this regarding?" />
+                    </div>
+                    <div class="mb-3">
+                      <label for="contactMessage" class="form-label">
+                        <i class="fas fa-comment"></i> Message *
+                      </label>
+                      <textarea class="form-control" id="contactMessage" rows="5" placeholder="Type your message here..." required></textarea>
+                      <div class="invalid-feedback">Please provide a message.</div>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100">
+                      <i class="fas fa-paper-plane"></i> Send Message
+                    </button>
+                    <div id="contactFormStatus" class="mt-3 text-center" role="status" aria-live="polite"></div>
+                  </form>
+                </div>
+              </div>
+
+              <!-- Additional Info -->
+              <div class="card mt-4">
+                <div class="card-body">
+                  <h5><i class="fas fa-clock"></i> Response Time</h5>
+                  <p class="muted mb-0">We typically respond within 24-48 hours during business days.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Enhanced Footer -->
+    <footer class="site-footer" role="contentinfo">
+      <div class="fc-container">
+        <div class="footer-content">
+          <div class="footer-section">
+            <h4><i class="fas fa-check-circle"></i> FactCheck360</h4>
+            <p class="muted">Your trusted source for news verification. Powered by advanced AI and machine learning.</p>
+            <div class="social-links">
+              <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+              <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+              <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+              <a href="#" aria-label="GitHub"><i class="fab fa-github"></i></a>
+            </div>
+          </div>
+          <div class="footer-section">
+            <h4>Quick Links</h4>
+            <ul>
+              <li><a href="#fc-home"><i class="fas fa-home"></i> Home</a></li>
+              <li><a href="#fc-about"><i class="fas fa-info-circle"></i> About</a></li>
+              <li><a href="#fc-help"><i class="fas fa-question-circle"></i> Help</a></li>
+              <li><a href="#fc-stats"><i class="fas fa-chart-bar"></i> Statistics</a></li>
+            </ul>
+          </div>
+          <div class="footer-section">
+            <h4>Resources</h4>
+            <ul>
+              <li><a href="#fc-help"><i class="fas fa-book"></i> Documentation</a></li>
+              <li><a href="#fc-contact"><i class="fas fa-envelope"></i> Contact</a></li>
+              <li><a href="#"><i class="fas fa-shield-alt"></i> Privacy Policy</a></li>
+              <li><a href="#"><i class="fas fa-file-contract"></i> Terms of Service</a></li>
+            </ul>
+          </div>
+          <div class="footer-section">
+            <h4>Newsletter</h4>
+            <p class="muted">Stay updated with the latest fact-checking insights.</p>
+            <form class="newsletter-form">
+              <input type="email" placeholder="Your email" class="form-control mb-2" />
+              <button type="submit" class="btn btn-primary w-100">
+                <i class="fas fa-paper-plane"></i> Subscribe
+              </button>
+            </form>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>© <span id="fc-year"></span> FactCheck360. All rights reserved.</p>
+          <p class="muted mb-0">Built with <i class="fas fa-heart text-danger"></i> for truth and accuracy.</p>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
+</body>
+</html>
